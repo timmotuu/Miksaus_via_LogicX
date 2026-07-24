@@ -1,1 +1,0 @@
-# Miksaus_via_LogicX

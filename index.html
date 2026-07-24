@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logic Pro - Miksausopas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        logic: {
+                            dark: '#1e1e1e',
+                            panel: '#2d2d2d',
+                            accent: '#007aff',
+                            text: '#d1d1d1',
+                            highlight: '#ffffff'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #1e1e1e; color: #d1d1d1; }
+        .nav-link { transition: color 0.2s; }
+        .nav-link:hover { color: #ffffff; }
+        .code-block { background-color: #121212; border-left: 4px solid #007aff; }
+    </style>
+</head>
+<body class="font-sans antialiased bg-logic-dark text-logic-text selection:bg-logic-accent selection:text-white">
+
+    <nav class="sticky top-0 z-50 bg-logic-panel/90 backdrop-blur-md border-b border-gray-700 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <div class="w-8 h-8 bg-logic-accent rounded-lg flex items-center justify-center text-white font-bold text-xl">L</div>
+                    <span class="text-logic-highlight font-bold text-xl tracking-tight">Miksausopas</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-6 text-sm font-medium">
+                        <a href="#tyonkulku" class="nav-link">1. Työnkulku</a>
+                        <a href="#tyokalut" class="nav-link">2. Työkalut</a>
+                        <a href="#tyylilajit" class="nav-link">3. Tyylilajit</a>
+                        <a href="#export" class="nav-link">4. Vienti (Bounce)</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <header class="mb-16 text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-logic-highlight mb-4">Akustisen musiikin miksaus Logic Prolla</h1>
+            <p class="text-lg text-gray-400 max-w-2xl mx-auto">
+                Lunttilappu stereomikityksen (esim. Neumann KM184) jälkikäsittelyyn, klassisesta musiikista live-jazziin. Perustuu periaatteeseen: <em>"Korjaa se, mikä on rikki, säästä se, mikä on kaunista."</em>
+            </p>
+        </header>
+
+        <section id="tyonkulku" class="mb-16 scroll-mt-24">
+            <h2 class="text-2xl font-bold text-logic-highlight mb-6 border-b border-gray-700 pb-2">1. Yleinen työnkulku & Järjestys</h2>
+            <div class="bg-logic-panel rounded-xl p-6 shadow-md border border-gray-800">
+                <h3 class="text-xl font-semibold text-logic-accent mb-3">Oikea järjestys kanavassa</h3>
+                <ol class="list-decimal list-inside space-y-3 text-gray-300">
+                    <li><strong class="text-white">Region Gain / Gain Plug-in:</strong> Säädä signaalin perusvoimakkuus terveelle tasolle (piikit n. -10dB ... -6dB) ennen mitään efektejä.</li>
+                    <li><strong class="text-white">Kirurginen EQ (Channel EQ):</strong> Leikkaa muta, häiritsevät kumina-alueet ja resonanssit.</li>
+                    <li><strong class="text-white">Kompressori (tarvittaessa):</strong> Hallitse dynamiikkaa ja liimaa soundi kasaan.</li>
+                    <li><strong class="text-white">Värittävä EQ (esim. Vintage Tube EQ):</strong> Lisää lämpöä, ilmaa tai säröä turvallisesti.</li>
+                    <li><strong class="text-white">Tilakaiku (Aux Send):</strong> Lähetä raidalta signaalia erilliselle Aux-raidalle.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="tyokalut" class="mb-16 scroll-mt-24">
+            <h2 class="text-2xl font-bold text-logic-highlight mb-6 border-b border-gray-700 pb-2">2. Tärkeimmät Työkalut</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- EQ Card -->
+                <div class="bg-logic-panel rounded-xl p-6 shadow-md border border-gray-800">
+                    <h3 class="text-xl font-semibold text-white mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-logic-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c-1.105 0-2 .895-2 2s.895 2 2 2 2-.895 2-2-.895-2-2-2zm12-3c-1.105 0-2 .895-2 2s.895 2 2 2 2-.895 2-2-.895-2-2-2zM5 10v7"></path></svg>
+                        Ekvalisointi (EQ)
+                    </h3>
+                    <ul class="space-y-3">
+                        <li><strong>High Pass Filter (Ylipäästö):</strong> Käytä aina! Poista sub-taajuudet (30-50 Hz) loivalla asetuksella (6-12dB/oct). Varo leikkaamasta sellon tai pianon alinta runkoa.</li>
+                        <li><strong>Leikkaa vs. Korosta:</strong> Klassisessa musiikissa suosi leikkaamista (esim. kapea leikkaus "nasaalille" äänelle 800Hz-1.5kHz).</li>
+                        <li><strong>Vintage Tube EQ:</strong> Käytä tuomaan "analogista lämpöä". Drive-nupin kääntäminen tuo soundiin pehmeyttä (erityisen hyödyllinen jazzissa).</li>
+                    </ul>
+                </div>
+
+                <!-- Compressor Card -->
+                <div class="bg-logic-panel rounded-xl p-6 shadow-md border border-gray-800">
+                    <h3 class="text-xl font-semibold text-white mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-logic-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                        Kompressori & Dynamiikka
+                    </h3>
+                    <ul class="space-y-3">
+                        <li><strong>Vintage Opto (Harmaa):</strong> Hidas ja huomaamaton. Sopii klassiseen (Ratio 1.5:1 tai 2:1). Tasoittaa pitkiä ääniä.</li>
+                        <li><strong>Vintage VCA (Punainen):</strong> Nopea ja "liimaava". Sopii jazziin (Ratio 2:1 tai 4:1). Sitoo bändin yhteen ja luo energiaa.</li>
+                        <li><strong>"Soft Distortion":</strong> Kompressorin oikeasta laidasta. Pehmentää terävät piikit (esim. näppäilyt tai napsahdukset) analogiseksi säröksi digitaalisen ritinän sijaan.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                <!-- Reverb Card -->
+                <div class="bg-logic-panel rounded-xl p-6 shadow-md border border-gray-800">
+                    <h3 class="text-xl font-semibold text-white mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-logic-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
+                        Tila (Space Designer)
+                    </h3>
+                    <ul class="space-y-3">
+                        <li><strong>Aux Send -metodi:</strong> Laita kaiku aina omalle Aux-raidalleen. Alkuperäinen pysyy puhtaana.</li>
+                        <li><strong>Dry / Wet:</strong> Aux-raidalla Space Designerin Dry = Mute (0%), Wet = 0dB (100%). Säädä määrää instrumentin Send-nupilla.</li>
+                        <li><strong>Tumma kaiku:</strong> Lisää Aux-raidalle EQ ja leikkaa kaiun yläpäätä (High Cut). Pehmentää sointia huomattavasti!</li>
+                    </ul>
+                </div>
+
+                <!-- Master & Automation Card -->
+                <div class="bg-logic-panel rounded-xl p-6 shadow-md border border-gray-800">
+                    <h3 class="text-xl font-semibold text-white mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-logic-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"></path></svg>
+                        Automaatio & Master
+                    </h3>
+                    <ul class="space-y-3">
+                        <li><strong>Automaatio on kuningas:</strong> Klassisessa musiikissa aja faderia kompressoinnin sijaan. Käytä Marquee-työkalua alueiden nopeaan nostamiseen tai laskemiseen (A-näppäin).</li>
+                        <li><strong>Master Limiter:</strong> Aina päällä "hätäjarruna". Output Level = <strong>-0.8 dB</strong>. Estää yliohjautumisen kun kappale viedään ulos. Lookahead estää nopeat napsut.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="tyylilajit" class="mb-16 scroll-mt-24">
+            <h2 class="text-2xl font-bold text-logic-highlight mb-6 border-b border-gray-700 pb-2">3. Tyylikohtaiset ohjeet</h2>
+            <div class="space-y-4">
+                
+                <details class="group bg-logic-panel rounded-xl shadow-md border border-gray-800 cursor-pointer">
+                    <summary class="flex justify-between items-center font-medium cursor-pointer list-none p-5 text-xl text-white">
+                        <span>🏛️ Klassismi (esim. Mozart)</span>
+                        <span class="transition group-open:rotate-180 text-logic-accent">▼</span>
+                    </summary>
+                    <div class="text-gray-300 px-5 pb-5 pt-0 border-t border-gray-700 mt-2">
+                        <p class="mb-2 mt-4"><strong>Avainsanat:</strong> Puhtaus, kirkkaus, selkeys.</p>
+                        <ul class="list-disc list-inside space-y-1">
+                            <li>Vältä yliprosessointia. KM184 kirkkaus sopii tähän hyvin.</li>
+                            <li>Tasaa voimakkuudet automaatiolla, älä raskaalla kompressiolla.</li>
+                            <li>Kaiku: Medium Hall, lyhyehkö ja huomaamaton.</li>
+                            <li>Editointi: Käytä Crossfadeja (Equal Power) ja pieniä Fade in/outteja klipsien reunoilla.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="group bg-logic-panel rounded-xl shadow-md border border-gray-800 cursor-pointer">
+                    <summary class="flex justify-between items-center font-medium cursor-pointer list-none p-5 text-xl text-white">
+                        <span>🎻 Varhaisromantiikka & Kamarimusiikki (Schubert, Dvorak)</span>
+                        <span class="transition group-open:rotate-180 text-logic-accent">▼</span>
+                    </summary>
+                    <div class="text-gray-300 px-5 pb-5 pt-0 border-t border-gray-700 mt-2">
+                        <p class="mb-2 mt-4"><strong>Avainsanat:</strong> Lämpö, laulavuus, intimiteetti.</p>
+                        <ul class="list-disc list-inside space-y-1">
+                            <li><strong>Nasaaliuden poisto:</strong> Leikkaa kapeasti aluetta n. 800Hz - 1.2kHz jos jousisoitin on kireä.</li>
+                            <li><strong>Proximity effect (Lähimikitys):</strong> Jos mikit ovat lähellä, leikkaa lievää kuminaa 200-400Hz alueelta.</li>
+                            <li><strong>Stereokuva:</strong> Jos soitto kuulostaa hajanaiselta, kavenna hieman Direction Mixerillä.</li>
+                            <li>Kaiku: Tumma ja hieman pidempi (Small Hall / Chamber).</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="group bg-logic-panel rounded-xl shadow-md border border-gray-800 cursor-pointer">
+                    <summary class="flex justify-between items-center font-medium cursor-pointer list-none p-5 text-xl text-white">
+                        <span>🎷 Vintage Jazz (Live)</span>
+                        <span class="transition group-open:rotate-180 text-logic-accent">▼</span>
+                    </summary>
+                    <div class="text-gray-300 px-5 pb-5 pt-0 border-t border-gray-700 mt-2">
+                        <p class="mb-2 mt-4"><strong>Avainsanat:</strong> Asenne, liima, tummuus, svengi.</p>
+                        <ul class="list-disc list-inside space-y-1">
+                            <li><strong>Salli elämä:</strong> Puhe, nauru ja kohina kuuluvat asiaan!</li>
+                            <li><strong>Yläpään leikkaus:</strong> Vintage-äänite ei ole piikikäs. Leikkaa yläpäätä rohkeasti (Low Pass 10-14 kHz).</li>
+                            <li><strong>Kompressio:</strong> Vintage VCA (Punainen). Ratio 4:1. Attack 5-10ms (liian nopea tappaa iskut, liian hidas päästää napsut). Laita "Soft Distortion" päälle sitomaan napsumiset harmoniseksi säröksi.</li>
+                            <li><strong>Saturointi:</strong> Käytä Vintage Tube EQ:n Drive-nappia tuomaan analogista likaa.</li>
+                        </ul>
+                    </div>
+                </details>
+
+            </div>
+        </section>
+
+        <section id="export" class="mb-16 scroll-mt-24">
+            <h2 class="text-2xl font-bold text-logic-highlight mb-6 border-b border-gray-700 pb-2">4. Vienti (Bouncing / Cmd + B)</h2>
+            <div class="bg-logic-panel rounded-xl p-6 shadow-md border border-gray-800">
+                <p class="text-gray-300 mb-4">Kun projekti on valmis, varmista, että alun ja lopun hiljaisuudet on huomioitu (reverb tail) ennen bounssauksen aloittamista.</p>
+                <div class="code-block p-4 rounded bg-gray-900 text-sm font-mono overflow-x-auto text-gray-300">
+                    <div>Format: <span class="text-logic-accent font-bold">WAVE</span></div>
+                    <div>Resolution: <span class="text-logic-accent font-bold">16 Bit</span> (Standardi tallennustilan säästöön)</div>
+                    <div>Sample Rate: <span class="text-logic-accent font-bold">44100</span> (CD-laatu)</div>
+                    <div>File Type: <span class="text-logic-accent font-bold">Interleaved</span></div>
+                    <br>
+                    <div>Dithering: <span class="text-logic-accent font-bold">POW-r #1</span> tai <span class="text-logic-accent font-bold">Apogee UV22HR</span></div>
+                    <div class="text-gray-500 italic">// Huom: Dithering on pakollinen aina kun bittisyvyys lasketaan 24 -> 16!</div>
+                    <br>
+                    <div>Normalize: <span class="text-logic-accent font-bold">Off</span></div>
+                    <div class="text-gray-500 italic">// (Koska Master Limiter hoitaa jo huippujen hallinnan)</div>
+                </div>
+            </div>
+        </section>
+        
+        <footer class="border-t border-gray-800 pt-8 mt-12 text-center text-sm text-gray-500 pb-12">
+            Luotu avuksi hienoihin sessioihin. Luota omiin korviisi – "If it sounds good, it is good."
+        </footer>
+    </main>
+</body>
+</html>
